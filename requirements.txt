@@ -1,0 +1,36 @@
+# ResearchMate – AI Research Agent
+# requirements.txt
+#
+# Install: python -m pip install -r requirements.txt
+# Run app: python -m streamlit run app.py
+#
+# NOTE: If 'streamlit' is not on your PATH, always use:
+#   python -m streamlit run app.py
+# instead of:
+#   streamlit run app.py
+
+# ── Core framework ──────────────────────────────────────────────────────────
+streamlit>=1.35.0
+
+# ── IBM watsonx.ai SDK ──────────────────────────────────────────────────────
+ibm-watsonx-ai>=1.1.2
+
+# ── HTTP / API calls ────────────────────────────────────────────────────────
+requests>=2.27.0
+
+# ── PDF parsing ─────────────────────────────────────────────────────────────
+# PyMuPDF ships pre-built wheels for Windows/Mac/Linux on PyPI.
+# If build fails, install manually: python -m pip install PyMuPDF --only-binary :all:
+PyMuPDF>=1.23.0
+
+# ── DOCX export (optional but recommended) ──────────────────────────────────
+python-docx>=1.1.0
+
+# ── Data handling ────────────────────────────────────────────────────────────
+pandas>=1.4.0
+
+# ── Environment variable loading ─────────────────────────────────────────────
+python-dotenv>=1.0.0
+
+# ── Typing backport (Python < 3.11) ─────────────────────────────────────────
+typing-extensions>=4.4.0

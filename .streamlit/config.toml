@@ -1,0 +1,20 @@
+[general]
+# App metadata shown in Streamlit Cloud dashboard
+name = "ResearchMate – AI Research Agent"
+
+[server]
+# Streamlit Cloud manages the port; headless must be true
+headless = true
+enableCORS = false
+enableXsrfProtection = true
+maxUploadSize = 20
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#0f62fe"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f4f4"
+textColor = "#1f2328"
+font = "sans serif"

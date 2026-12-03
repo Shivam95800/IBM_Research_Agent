@@ -1,8 +1,11 @@
 """
 config.py – Central configuration for ResearchMate.
 
-All secrets are read exclusively from environment variables (via .env).
-Nothing here is hard-coded or ever printed to the UI / logs.
+Secrets are read from (in priority order):
+  1. Streamlit st.secrets  (Streamlit Community Cloud deployment)
+  2. OS environment variables  (local .env via python-dotenv)
+
+Nothing is ever hard-coded or printed to the UI / logs.
 """
 
 from __future__ import annotations
@@ -14,22 +17,39 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 # ---------------------------------------------------------------------------
-# Load .env (safe: does nothing if already set by the shell environment)
+# Load .env (safe no-op if already set, or when running on Streamlit Cloud)
 # ---------------------------------------------------------------------------
 load_dotenv()
+
+
+def _secret(key: str, default: str = "") -> str:
+    """
+    Read a secret with Streamlit Cloud priority.
+
+    Order:
+      1. st.secrets[key]   – set in Streamlit Cloud dashboard
+      2. os.environ[key]   – set via .env or shell
+      3. default
+    """
+    # Try st.secrets first (only available inside a running Streamlit app)
+    try:
+        import streamlit as st
+        val = st.secrets.get(key)
+        if val:
+            return str(val)
+    except Exception:
+        pass
+    return os.environ.get(key, default)
+
 
 # ---------------------------------------------------------------------------
 # Watsonx credentials  –  read-only, never exposed outside this module
 # ---------------------------------------------------------------------------
-WATSONX_API_KEY: str = os.environ.get("WATSONX_API_KEY", "")
-WATSONX_PROJECT_ID: str = os.environ.get("WATSONX_PROJECT_ID", "")
-WATSONX_URL: str = os.environ.get(
-    "WATSONX_URL", "https://us-south.ml.cloud.ibm.com"
-)
+WATSONX_API_KEY: str = _secret("WATSONX_API_KEY")
+WATSONX_PROJECT_ID: str = _secret("WATSONX_PROJECT_ID")
+WATSONX_URL: str = _secret("WATSONX_URL", "https://us-south.ml.cloud.ibm.com")
 # Primary model; falls back through the list if the primary is unavailable.
-WATSONX_MODEL_ID: str = os.environ.get(
-    "WATSONX_MODEL_ID", "ibm/granite-4-h-small"
-)
+WATSONX_MODEL_ID: str = _secret("WATSONX_MODEL_ID", "ibm/granite-4-h-small")
 WATSONX_MODEL_FALLBACKS: list[str] = [
     "ibm/granite-3-8b-instruct",
     "ibm/granite-3-2b-instruct",
